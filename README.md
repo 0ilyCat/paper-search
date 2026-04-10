@@ -75,9 +75,9 @@ All scripts print exactly one JSON object to stdout:
 ### Search papers
 
 ```bash
-python3 {baseDir}/scripts/search.py "contrastive learning"
-python3 {baseDir}/scripts/search.py "vision transformer" --max_results 3
-python3 {baseDir}/scripts/search.py "nlp reasoning" --max_results 12
+python3 {baseDir}/scripts/search.py "cat:cs.CL AND large language model"
+python3 {baseDir}/scripts/search.py "cat:cs.CV AND image segmentation" --max_results 3
+python3 {baseDir}/scripts/search.py "medical imaging radiology pathology clinical" --max_results 12
 ```
 
 ### Download a paper
@@ -96,13 +96,13 @@ python3 {baseDir}/scripts/parse.py --pdf_path ./pdf/example.pdf --max_pages 1
 ### Search, download, and parse in one call
 
 ```bash
-python3 {baseDir}/scripts/fetch_and_parse.py "crack detection" --max_results 5 --base_dir D:/my/path/ --max_pages 1
+python3 {baseDir}/scripts/fetch_and_parse.py "cat:cond-mat.mtrl-sci AND battery materials" --max_results 5 --base_dir D:/my/path/ --max_pages 1
 ```
 
 ### Run an end-to-end acceptance test
 
 ```bash
-python3 {baseDir}/scripts/acceptance_test.py "crack detection" --max_pages 1
+python3 {baseDir}/scripts/acceptance_test.py "cat:stat.ML AND causal inference" --max_pages 1
 ```
 
 ## How Skill-Aware Clients Can Call These Scripts
@@ -117,7 +117,7 @@ This package is meant to behave like a local toolbox. A client can:
 Recommended invocation pattern:
 
 ```bash
-python3 {baseDir}/scripts/search.py "your query"
+python3 {baseDir}/scripts/search.py "cat:cs.AI AND agent reasoning"
 ```
 
 Where `{baseDir}` is the absolute path to the `paper-search` folder.
@@ -127,7 +127,7 @@ Where `{baseDir}` is the absolute path to the `paper-search` folder.
 ### Example: Claude Code style
 
 ```bash
-python3 /absolute/path/to/paper-search/scripts/search.py "self-supervised segmentation" --max_results 5
+python3 /absolute/path/to/paper-search/scripts/search.py "cat:physics.med-ph AND imaging" --max_results 5
 ```
 
 Then parse the JSON and select an `arxiv_id` for download:
@@ -202,7 +202,7 @@ All scripts use the same top-level JSON schema:
 
 ```json
 {
-  "query": "crack detection",
+  "query": "cat:cs.CV AND image segmentation",
   "count": 2,
   "results": [
     {
@@ -274,7 +274,7 @@ This test verifies filename sanitization, history file creation, and JSON envelo
 Run the full workflow test:
 
 ```bash
-python3 {baseDir}/scripts/acceptance_test.py "crack detection" --max_pages 1
+python3 {baseDir}/scripts/acceptance_test.py "cat:cs.CL AND retrieval augmented generation" --max_pages 1
 ```
 
 This script performs:

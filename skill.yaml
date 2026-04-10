@@ -1,7 +1,7 @@
 ---
 name: paper-search
 description: Search arXiv papers with a strict workflow (title-first shortlist, then summary exposure), download selected PDFs, and parse PDF only when explicitly requested.
-homepage: https://github.com/example/paper-search
+homepage: https://github.com/0ilyCat/paper-search
 author: Wenxuan Deng
 metadata:
   {
@@ -45,11 +45,11 @@ bins:
     command: python3 {baseDir}/scripts/fetch_and_parse.py
 examples:
   - title: Search papers
-    command: python3 {baseDir}/scripts/search.py "contrastive learning" --max_results 10
+    command: python3 {baseDir}/scripts/search.py "cat:cs.CL AND retrieval augmented generation" --max_results 10
   - title: Download a paper
     command: python3 {baseDir}/scripts/download.py --arxiv_id 2401.01234 --base_dir D:/my/path/
   - title: Parse a PDF (only when user requests deep reading)
     command: python3 {baseDir}/scripts/parse.py --pdf_path ./pdf/example.pdf --max_pages 1
   - title: Search and download shortlisted papers
-    command: python3 {baseDir}/scripts/search.py "crack detection" --max_results 10
+    command: python3 {baseDir}/scripts/search.py "medical imaging radiology pathology clinical" --max_results 10
 ---

@@ -172,7 +172,7 @@ python3 {baseDir}/scripts/parse.py --pdf_path <path> --max_pages 1
 ## 推荐命令
 
 ```bash
-python3 {baseDir}/scripts/search.py "medical imaging radiology pathology clinical" --max_results 10
+python3 {baseDir}/scripts/search.py "cat:cs.AI AND agent reasoning" --max_results 10
 python3 {baseDir}/scripts/download.py --arxiv_id 2401.01234 --base_dir D:/my/path/
 python3 {baseDir}/scripts/parse.py --pdf_path D:/my/path/example.pdf --max_pages 1
 ```
