@@ -1,0 +1,4 @@
+interface:
+  display_name: "Paper Search"
+  short_description: "Search arXiv, download PDFs, and parse paper text locally"
+  default_prompt: "Use the local paper-search scripts to search recent arXiv papers, download PDFs, and extract bounded text as JSON."

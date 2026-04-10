@@ -1,0 +1,55 @@
+---
+name: paper-search
+description: Search arXiv papers with a strict workflow (title-first shortlist, then summary exposure), download selected PDFs, and parse PDF only when explicitly requested.
+homepage: https://github.com/example/paper-search
+author: Wenxuan Deng
+metadata:
+  {
+    "openclaw":
+      {
+        "emoji": "📄",
+        "requires": { "bins": ["python", "python3"], "env": [] },
+        "primaryEnv": "",
+        "install":
+          [
+            {
+              "id": "python-brew",
+              "kind": "brew",
+              "formula": "python",
+              "bins": ["python3"],
+              "label": "Install Python (brew)"
+            },
+            {
+              "id": "python-winget",
+              "kind": "winget",
+              "package": "Python.Python.3.12",
+              "bins": ["python"],
+              "label": "Install Python (winget)"
+            }
+          ]
+      }
+  }
+install:
+  - python -m pip install -r requirements.txt
+env:
+  requirements: []
+primaryEnv: ""
+bins:
+  - name: search_papers
+    command: python3 {baseDir}/scripts/search.py
+  - name: download_paper
+    command: python3 {baseDir}/scripts/download.py
+  - name: parse_pdf
+    command: python3 {baseDir}/scripts/parse.py
+  - name: fetch_and_parse_papers
+    command: python3 {baseDir}/scripts/fetch_and_parse.py
+examples:
+  - title: Search papers
+    command: python3 {baseDir}/scripts/search.py "contrastive learning" --max_results 10
+  - title: Download a paper
+    command: python3 {baseDir}/scripts/download.py --arxiv_id 2401.01234 --base_dir D:/my/path/
+  - title: Parse a PDF (only when user requests deep reading)
+    command: python3 {baseDir}/scripts/parse.py --pdf_path ./pdf/example.pdf --max_pages 1
+  - title: Search and download shortlisted papers
+    command: python3 {baseDir}/scripts/search.py "crack detection" --max_results 10
+---
